@@ -8,4 +8,7 @@ Each time either a compute or post-processing job starts the Prodiguer platform 
 
 ## Script Generation
 
-TODO
+Concatenation of templates [late.txt](https://github.com/Prodiguer/prodiguer-superviseur/blob/master/superviseur/templates/late.txt) and [computing.txt](https://github.com/Prodiguer/prodiguer-superviseur/blob/master/superviseur/templates/computing.txt).
+
+When the script is launched at the HPC, it will check if the job is still "alive" (= "false positive"). If not, it will use the libIGCM/clean_month.job script to relaunch the main job to run again the last period (if the error occurred before the packs have been created).
+At IDRIS, a late job can have the following status : R (running), C (complete) or H (hold).
