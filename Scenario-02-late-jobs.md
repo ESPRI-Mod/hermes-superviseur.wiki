@@ -1,6 +1,6 @@
 ## Overview
 
-TODO
+When a compute job is detected as late ([8000](https://github.com/Prodiguer/prodiguer-docs/wiki/Monitoring-Message-Dictionary#8000) message) => internal message in queue [8100](https://github.com/Prodiguer/prodiguer-docs/wiki/Monitoring-Message-Dictionary#8100) to write the submission script corresponding to this case in the data base. Then a message is placed in queue [8200](https://github.com/Prodiguer/prodiguer-docs/wiki/Monitoring-Message-Dictionary#8200) to dispatch this script to the Computing Center.
 
 ## Detection
 
@@ -11,4 +11,9 @@ Each time either a compute or post-processing job starts the Prodiguer platform 
 Concatenation of templates [late.txt](https://github.com/Prodiguer/prodiguer-superviseur/blob/master/superviseur/templates/late.txt) and [computing.txt](https://github.com/Prodiguer/prodiguer-superviseur/blob/master/superviseur/templates/computing.txt).
 
 When the script is launched at the HPC, it will check if the job is still "alive" (= "false positive"). If not, it will use the libIGCM/clean_month.job script to relaunch the main job to run again the last period (if the error occurred before the packs have been created).
-At IDRIS, a late job can have the following status : R (running), C (complete) or H (hold).
+
+At IDRIS, a late job can have the following status : 
+- not found (not running) : continue the supervision.
+- R (running) : cancel the job and continue the supervision.
+- H (hold) : let the Computing Center do its work.
+- other status : send a email to the user with the job's status.
